@@ -1,0 +1,7 @@
+target/
+build/
+dist/
+nbproject/private/
+.vscode/
+.DS_Store
+Thumbs.db

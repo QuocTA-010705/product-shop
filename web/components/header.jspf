@@ -1,0 +1,130 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <%@include file="boostrap_libs.jspf" %>
+
+        <style>
+
+            .main-header{
+                background:#1aa36f;
+                padding:12px 30px;
+            }
+
+            .header-container{
+                display:flex;
+                align-items:center;
+            }
+
+            .logo{
+                font-size:24px;
+                font-weight:bold;
+                color:white;
+                text-decoration:none;
+                margin-right:30px;
+            }
+
+            .search-box{
+                flex:1;
+                display:flex;
+            }
+
+            .search-box input{
+                border-radius:4px 0 0 4px;
+                border:none;
+                padding:8px;
+            }
+
+            .search-box button{
+                background:#158a5d;
+                color:white;
+                border:none;
+                padding:8px 15px;
+                border-radius:0 4px 4px 0;
+            }
+
+            .auth{
+                margin-left:30px;
+            }
+
+            .auth a{
+                color:white;
+                margin-left:15px;
+                text-decoration:none;
+                font-weight:500;
+            }
+
+            .auth a:hover{
+                text-decoration:underline;
+            }
+            .nav-menu{
+                margin-right:30px;
+            }
+
+            .nav-menu a{
+                color:white;
+                margin-right:20px;
+                font-weight:500;
+                text-decoration:none;
+            }
+
+            .nav-menu a:hover{
+                text-decoration:underline;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="main-header">
+
+            <div class="header-container">
+
+                <!-- LOGO -->
+                <a href="${pageContext.request.contextPath}/home.jsp" class="logo">
+                    MyShop
+                </a>
+                <!-- MENU -->
+                <div class="nav-menu">
+                    <a href="${pageContext.request.contextPath}/products">Products</a>
+                </div>
+                <!-- SEARCH -->
+                <form action="products" method="get" class="search-box">
+                    <input type="hidden" name="action" value="search"/>
+                    <input type="text" name="keyword" class="form-control" placeholder="Search products..." value="${keyword}">
+                    <button type="submit">Search</button>
+                </form>
+
+                <!-- LOGIN -->
+                <div class="auth">
+                    <c:choose>
+                        <c:when test="${sessionScope.account == null}">
+                            <a href="${pageContext.request.contextPath}/login.jsp">Login</a>
+                            <a href="${pageContext.request.contextPath}/register.jsp">Register</a>
+                        </c:when>
+
+                        <c:otherwise>
+                            <a href="${pageContext.request.contextPath}/orders">My Orders</a>
+
+                            <span style="color:white; margin-left: 15px;">
+                                Hello ${sessionScope.account.firstName}
+                            </span>
+
+                            <a href="${pageContext.request.contextPath}/logout">Logout</a>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+
+            </div>
+
+        </div>
+
+    </body>
+</html>
